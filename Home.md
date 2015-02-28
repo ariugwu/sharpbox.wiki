@@ -1,24 +1,24 @@
-## Modules 
-Most projects are simply thin wrappers for injecting the dispatcher dependency. The strategy pattern is also used heavily to allow for a good deal of implementation flexibility without compromising the integrity of the framework.
+### Dispatch
+Inspired by the Facebook Flux architecture this handles the wiring of command targets, and event listeners.
 
-### Audit
+NOTE: Audit, Log, and Notification are the only included projects that are complex enough to require a strategy for persistence. Attempts are made to follow the guidance: "If you can get away with just using CRUD, then great. Otherwise use CQRS. In either case have the events sourced through a dispatcher." - Me, 2015
+
+### Audit (Depends on Dispatch and requires a data strategy for persistence.)
 Can be configured via Audit Levels. For example the 'All' level will register a callback for all available publications. When in this state all actions from the other modules will be logged. (The actual audit action will be ignored to prevent looping)
 
-### Email
-A thin wrapper for the System.Net.Mail namespace. Functionality may expand in the future.
-
-### Log
+### Log (Depends on Dispatch and requires a data strategy for persistence.)
 Logging is very simple and differs from Auditing only in that it utilizies System.Runtime.CompilerServices to assist in the log entry formatting.
 
-### Notification
-Much like auditing this will register itself with all known publishers. It will keep a queue of all actions which have occured during a session. It will persist a backlog of messages to users who subcribed to various events.
+### Notification (Depends on Dispatch and requires a data strategy for persistence.)
+Much like auditing this will register itself with all known publishers. It will keep a queue of all actions which have occurred during a session. It will persist a backlog of messages to users who subscribed to various events.
 
-### Io
+### Data (Used in combination with Dipatch to define the behavior of Audit, Logging, and Notification)
+Generic repository with two baked in strategies: File and EF.
+
+### Email (Only requires Request wrappers to be placed in the mediator to be used as command targets)
+A thin wrapper for the System.Net.Mail namespace. Functionality may expand in the future.
+
+### Io (Only requires Request wrappers to be placed in the mediator to be used as command targets)
 I thin wrapper for the File namespace.
 
-### Dispatch
-Inspired by the Facebook Flux architecture this module is common to all enteral modules and can the list of available publishers can be extended by the calling layer.
-
-### Data
-Generic repository with two baked in strategies: XML and EF
-Currently XML is the default storage for the Audit module.
+### Localization (Can be sourced from a data strategy. Simply enough to controlled via simple commands and listeners)
